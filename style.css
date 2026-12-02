@@ -1,0 +1,268 @@
+/* =========================================================
+   1. PALET WARNA KHAS NATAL
+   ========================================================= */
+:root {
+    --merah-marun: #6b0f1a;
+    --hijau-pinus: #0d3b26;
+    --emas: #d4af37;
+    --emas-terang: #f5e6a8;
+    --putih: #ffffff;
+    --glass-bg: rgba(13, 35, 25, 0.55); /* Semi-transparan bernuansa hijau pinus gelap */
+    --glass-border: rgba(212, 175, 55, 0.65);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   2. BACKGROUND IMAGE & DARK OVERLAY
+   ========================================================= */
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--putih);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+
+    /* -----------------------------------------------------
+       GANTI GAMBAR BACKGROUND DI SINI:
+       Ubah URL di bawah menjadi nama file lokal Anda, 
+       contoh: url('bg-natal.jpg')
+       ----------------------------------------------------- */
+    background-image: linear-gradient(
+        rgba(10, 15, 13, 0.68), /* Lapisan gelap transparan atas (Dark Overlay) */
+        rgba(35, 8, 12, 0.78)  /* Lapisan gelap transparan bawah bernuansa marun */
+    ), url('foto/natal.jpg.jpeg');
+    
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+/* =========================================================
+   3. EFEK ANIMASI SALJU TURUN (SNOWFALL)
+   ========================================================= */
+#snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Agar tidak mengganggu klik mouse/sentuhan layar */
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10px;
+    color: var(--putih);
+    user-select: none;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* =========================================================
+   4. STRUKTUR UTAMA & HEADER
+   ========================================================= */
+.container {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 2; /* Memastikan konten berada di atas salju */
+}
+
+header {
+    text-align: center;
+    padding: 45px 15px 50px;
+}
+
+header h1 {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 3.6rem;
+    color: var(--emas-terang);
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8), 0 0 15px var(--emas);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+header p {
+    font-size: 1.15rem;
+    color: #f0f0f0;
+    font-weight: 300;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* =========================================================
+   5. BAGIAN 3 KARTU PROFIL BIODATA (GLASSMORPHISM)
+   ========================================================= */
+.profile-grid {
+    display: grid;
+    /* Otomatis 3 kolom sejajar di layar lebar, menyesuaikan di HP */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.profile-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 32px 25px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--emas-terang);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.35);
+}
+
+/* Bingkai Lingkaran Emas untuk Foto Profil */
+.profile-img-wrapper {
+    width: 145px;
+    height: 145px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(135deg, var(--emas), var(--merah-marun), var(--emas-terang));
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--emas);
+}
+
+.profile-card h2 {
+    font-size: 1.45rem;
+    color: var(--emas-terang);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+.biodata-list {
+    list-style: none;
+    text-align: left;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.biodata-list li {
+    margin-bottom: 8px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.biodata-list strong {
+    color: var(--emas);
+    min-width: 70px;
+    display: inline-block;
+}
+
+/* =========================================================
+   6. BAGIAN FOTO BERSAMA (SECTION TENGAH)
+   ========================================================= */
+.group-photo-section {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid var(--emas);
+    border-radius: 25px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.65);
+    margin-bottom: 50px;
+}
+
+.group-photo-section h2 {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 2.6rem;
+    color: var(--emas-terang);
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+    margin-bottom: 25px;
+}
+
+/* Bingkai Foto Bersama Bertema Natal */
+.group-photo-frame {
+    max-width: 850px;
+    margin: 0 auto 22px;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--emas), var(--merah-marun), var(--hijau-pinus), var(--emas-terang));
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+}
+
+.group-photo-frame img {
+    width: 100%;
+    height: auto;
+    max-height: 500px;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.group-caption {
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--emas-terang);
+    max-width: 720px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   7. FOOTER
+   ========================================================= */
+footer {
+    text-align: center;
+    padding: 25px 20px;
+    background: rgba(10, 20, 15, 0.75);
+    border-top: 1px solid rgba(212, 175, 55, 0.4);
+    position: relative;
+    z-index: 2;
+    font-size: 0.95rem;
+    color: #e5e5e5;
+}
+
+footer span {
+    color: var(--emas-terang);
+    font-weight: 600;
+}
+
+/* =========================================================
+   8. PENGATURAN RESPONSIVE (LAYAR HP / TABLET)
+   ========================================================= */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.5rem;
+    }
+    .group-photo-section {
+        padding: 25px 15px;
+    }
+    .group-photo-section h2 {
+        font-size: 2rem;
+    }
+}

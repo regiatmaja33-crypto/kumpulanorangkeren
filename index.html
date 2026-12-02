@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas & Happy Holidays - Profil Tim Kami</title>
+    
+    <!-- Mengimpor Font Elegan dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Menghubungkan file CSS eksternal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Wadah untuk efek salju turun -->
+    <div id="snow-container"></div>
+
+    <div class="container">
+        
+        <!-- =====================================================
+             HEADER HALAMAN (Ganti teks judul di bawah jika perlu)
+             ===================================================== -->
+        <header>
+            <h1>🎄 Merry Christmas & Happy Holidays 🎄</h1>
+            <p>Haloo!! Semua web ini dibuat untuk pelajaran informatika, maka dari itu izinkan kami untuk memperkenalkan diri!</p>
+        </header>
+
+        <!-- =====================================================
+             BAGIAN 3 KARTU PROFIL BIODATA
+             ===================================================== -->
+        <section class="profile-grid">
+            
+            <!-- ==================== KARTU PROFIL 1 ==================== -->
+            <div class="profile-card">
+                <div class="profile-img-wrapper">
+                    <!-- GANTI FOTO 1: Ubah src menjadi "foto1.jpg" jika memakai file lokal -->
+                    <img src="foto/Gaby.jpeg.jpeg" alt="Foto Profil 1" class="profile-img">
+                </div>
+                <!-- GANTI NAMA 1 -->
+                <h2>Gabriela Yesa Swantika</h2>
+                <ul class="biodata-list">
+                    <!-- GANTI BIODATA 1 -->
+                    <li><strong>Umur</strong> : 16 Tahun</li>
+                    <li><strong>Asal</strong> : Bantul</li>
+                    <li><strong>Hobi</strong> : Bermain gitar dan bass.</li>
+                </ul>
+            </div>
+
+            <!-- ==================== KARTU PROFIL 2 ==================== -->
+            <div class="profile-card">
+                <div class="profile-img-wrapper">
+                    <!-- GANTI FOTO 2: Ubah src menjadi "foto2.jpg" jika memakai file lokal -->
+                    <img src="foto/Jessica.jpeg.jpeg" alt="Foto Profil 2" class="profile-img">
+                </div>
+                <!-- GANTI NAMA 2 -->
+                <h2>Jessica Fidelia Natalie Jioe</h2>
+                <ul class="biodata-list">
+                    <!-- GANTI BIODATA 2 -->
+                    <li><strong>Umur</strong> : 16 Tahun</li>
+                    <li><strong>Asal</strong> : Bekasi</li>
+                    <li><strong>Hobi</strong> : Dance dan Berenang.</li>
+                </ul>
+            </div>
+
+            <!-- ==================== KARTU PROFIL 3 ==================== -->
+            <div class="profile-card">
+                <div class="profile-img-wrapper">
+                    <!-- GANTI FOTO 3: Ubah src menjadi "foto3.jpg" jika memakai file lokal -->
+                    <img src="foto/Regina.jpeg.jpeg" alt="Foto Profil 3" class="profile-img">
+                </div>
+                <!-- GANTI NAMA 3 -->
+                <h2>Maria Regina Made Setyanugraheni Atmaja</h2>
+                <ul class="biodata-list">
+                    <!-- GANTI BIODATA 3 -->
+                    <li><strong>Umur</strong> : 17 Tahun</li>
+                    <li><strong>Asal</strong> : Bali</li>
+                    <li><strong>Hobi</strong> : Tidur.</li>
+                </ul>
+            </div>
+
+        </section>
+
+        <!-- =====================================================
+             BAGIAN FOTO BERSAMA (LANDSCAPE)
+             ===================================================== -->
+        <section class="group-photo-section">
+            <!-- GANTI JUDUL FOTO BERSAMA -->
+            <h2>✨ Ini foto kami Bersama! ✨</h2>
+            
+            <div class="group-photo-frame">
+                <!-- GANTI FOTO BERSAMA: Ubah src menjadi "foto-bersama.jpg" jika memakai file lokal -->
+                <img src="foto/Foto Bertiga.jpeg" alt="Foto Bersama Tim">
+            </div>
+            
+            <!-- GANTI CAPTION / KETERANGAN FOTO BERSAMA -->
+            <p class="group-caption">
+                "Sekian Terima Kasih"
+            </p>
+        </section>
+
+    </div>
+
+    <!-- =====================================================
+         FOOTER HALAMAN (Ganti ucapan footer jika perlu)
+         ===================================================== -->
+    <footer>
+        <p>❄️ Gaby17, Jessica24, Regina30 <span>Tim Kami</span> ❄️</p>
+    </footer>
+
+    <!-- =====================================================
+         JAVASCRIPT RINGAN UNTUK ANIMASI SALJU TURUN
+         ===================================================== -->
+    <script>
+        const snowContainer = document.getElementById('snow-container');
+        const snowflakeSymbols = ['❄', '❅', '❆', '•'];
+        const numberOfSnowflakes = 45; // Ubah angka ini jika ingin salju lebih banyak/sedikit
+
+        for (let i = 0; i < numberOfSnowflakes; i++) {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            
+            // Simbol salju acak
+            snowflake.innerText = snowflakeSymbols[Math.floor(Math.random() * snowflakeSymbols.length)];
+            
+            // Posisi horizontal acak
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            
+            // Ukuran salju acak (10px - 24px)
+            snowflake.style.fontSize = (Math.random() * 14 + 10) + 'px';
+            
+            // Transparansi acak
+            snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+            
+            // Kecepatan jatuh acak (6 detik - 14 detik)
+            snowflake.style.animationDuration = (Math.random() * 8 + 6) + 's';
+            
+            // Waktu tunda mulai jatuh acak
+            snowflake.style.animationDelay = Math.random() * 5 + 's';
+
+            snowContainer.appendChild(snowflake);
+        }
+    </script>
+
+</body>
+</html>
